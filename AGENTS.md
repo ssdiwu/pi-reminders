@@ -5,14 +5,14 @@
 `pi-reminders` 是 macOS-only 的 Pi extension：通过系统 `osascript` 操作 Apple Reminders，提供 `/reminders` 人类入口和 `reminders` tool。
 
 - 先读 `README.md`、`scripts/README.md` 与 `index.ts`；功能、安装和命令示例归 README，测试脚本归 scripts README，实现以 `index.ts` 为准。
-- 文档地图入口是 `doc/README.md`：定位与边界归 `doc/00-产品与原则/`，实现与验证归 `doc/10-架构与运行/`，版本历史归根 `CHANGELOG.md`，已发布版本的实施方案与验收记录在 `doc/references/`。
+- 文档地图入口是 `doc/README.md`：定位与边界归 `doc/规格/`，实现与验证归 `doc/架构/`，版本历史归根 `CHANGELOG.md`，已发布版本的实施方案与验收记录在 `doc/references/`。
 - 扩展入口和 npm 打包范围以 `package.json` 为权威；新增运行所需文件时同步检查 `files`，不在本合同复制当前清单。
 
 ## 行为与副作用边界
 
 - 依赖 macOS 自带 `osascript` 与系统 Automation 权限，不引入 MCP、数据库、云同步或额外后台服务。
 - 非空 `/reminders <文本>` 交由当前 Pi session 理解；不恢复别名、手写动词解析或分号批量语法。批量添加只保留 tool 的结构化 `items[]` 契约。
-- 默认清单、`REMINDERS_LIST` 覆盖语义与确认策略的现行表述以 `index.ts`、`README.md` 和 `doc/00-产品与原则/产品定位与原则.md` 为准；本文件只留执行纪律，不复述当前默认值。
+- 默认清单、`REMINDERS_LIST` 覆盖语义与确认策略的现行表述以 `index.ts`、`README.md` 和 `doc/规格/产品定位与原则.md` 为准；本文件只留执行纪律，不复述当前默认值。
 - 日期必须在调用前落成绝对时间，不能把模糊自然语言原样透传给 Apple Reminders。
 - `add`、`complete`、`delete`、`update` 会写入真实提醒事项：只有用户明确请求对应动作时执行；不把低风险动作机械升级为重复确认。
 - 不硬编码密钥，不读写无关系统数据，不绕过 Automation 权限提示。AppleScript 格式变化时优先最小修复现有解析，不无证据重写整条链路。
