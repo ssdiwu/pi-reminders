@@ -1,6 +1,8 @@
 # pi-reminders
 
-Pi extension for Apple Reminders on macOS, powered by `osascript`（AppleScript 命令行）。
+English | [简体中文](./README-zh.md)
+
+Pi extension for Apple Reminders on macOS, powered by `osascript`（AppleScript 命令行）.
 
 This repository is **extension-first**:
 
@@ -48,11 +50,14 @@ node --experimental-strip-types scripts/test-id-match.ts
 
 The smoke test auto-selects the empty-command list UI and verifies that nonempty `/reminders` input starts a Pi agent run and delivers its exact text to the current session. `test-list-query.ts` deterministically covers list-reading semantics (due window, sorting, limit, validation) and tool-result rendering never overflowing the terminal width, without touching the LLM or real reminders. `test-id-match.ts` is a read-only real-osascript integration test verifying that the short id shown to users resolves to the right reminder for update/complete/delete. Natural-language interpretation and action selection remain the current LLM's responsibility; this extension does not bind a model or automate a model behavior matrix.
 
+Scripts that read real local reminders must only run when local-data access is explicitly allowed; they must not create, complete, modify or delete test reminders. Mock cannot replace the AppleScript / Pi RPC project-critical boundary; report the environment, impact and uncovered items when the real layer cannot run.
+
 ## Repository layout
 
 ```text
 pi-reminders/
 ├── README.md
+├── README-zh.md
 ├── AGENTS.md
 ├── CHANGELOG.md
 ├── package.json
@@ -80,6 +85,30 @@ pi-reminders/
 - The public repo is extension-only.
 - The goal is a small, always-loaded reminder workflow that stays out of your way.
 - The `reminders` tool contract is for LLM work; the slash command is only the human entrypoint.
+
+## Documentation and Core Contracts
+
+| Entry point | What it answers |
+|-------------|-----------------|
+| [`AGENTS.md`](./AGENTS.md) | Agent boundary: osascript dependency, absolute dates, write-side effects, verification, doc and Git rules |
+| [`doc/架构/架构与运行.md`](./doc/架构/架构与运行.md) | Current command routing, tool contract, data channel and verification — implementation authority |
+| [`doc/规格/产品定位与原则.md`](./doc/规格/产品定位与原则.md) | Positioning, experience and responsibility boundaries |
+| [`doc/规格/路线图.md`](./doc/规格/路线图.md) | Version orchestration and follow-up candidates |
+| [`doc/决策档案/`](./doc/决策档案/) | Hard-to-reverse decisions, amended by append-only postscripts |
+| [`scripts/README.md`](./scripts/README.md) | Test-script responsibilities and the current commands |
+| [`doc/README.md`](./doc/README.md) | Documentation navigation |
+| [`CHANGELOG.md`](./CHANGELOG.md) | Released version history (English) |
+
+The authoritative extension entry and npm packaging scope are in `package.json`; the structured `action` contract is in `index.ts` and `doc/架构/架构与运行.md`.
+
+## Contributing
+
+PRs and issues are welcome.
+
+- This README has two language versions: [`README.md`](./README.md) (English) and [`README-zh.md`](./README-zh.md) (Chinese). Change both in the same commit; the two must stay semantically in sync.
+- The contribution and collaboration rules are in [`AGENTS.md`](./AGENTS.md) and [`doc/README.md`](./doc/README.md).
+- Daily changelog entries are kept in Chinese in [`CHANGELOG-zh.md`](./CHANGELOG-zh.md) in this repository; the English [`CHANGELOG.md`](./CHANGELOG.md) is updated per version at release time with the same user-perceivable facts. Both changelogs and both READMEs ship in the npm package.
+- Do not commit, push, tag or `npm publish` without explicit approval from the maintainer.
 
 ## License
 
