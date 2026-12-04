@@ -1,6 +1,6 @@
 {
   "name": "pi-reminders",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "Pi extension for Apple Reminders via osascript (AppleScript).",
   "keywords": [
     "pi-package",
