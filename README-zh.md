@@ -13,6 +13,8 @@
 - 按风险分级确认：add 与 complete 直接执行，只有 delete 询问一次
 - 默认清单：`近期待办`
 
+开发与验证基线为 Pi 1.8.0；宿主 Pi 版本由 `peerDependencies` 声明。
+
 ## 功能
 
 - `/reminders` → 确定性列表，零 LLM 成本

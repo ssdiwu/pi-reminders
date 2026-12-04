@@ -13,6 +13,8 @@ This repository is **extension-first**:
 - Risk-tiered confirmation: add and complete execute directly, only delete asks once
 - Default list: `近期待办`
 
+Developed and verified against Pi 1.8.0; the host Pi range is declared in `peerDependencies`.
+
 ## Features
 
 - `/reminders` → deterministic list, zero LLM cost
